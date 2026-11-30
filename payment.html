@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment - DeepFake AI</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white">
+    <div class="container mx-auto px-6 py-12">
+        <div class="max-w-md mx-auto">
+            <div class="bg-gray-800/50 rounded-2xl p-8 backdrop-blur-sm">
+                <h1 class="text-2xl font-bold mb-6">Payment Details</h1>
+                
+                <form id="paymentForm" class="space-y-6" novalidate>
+                    <!-- Card Number Input -->
+                    <div>
+                        <label class="block mb-2">Card Number <span class="text-red-500">*</span></label>
+                        <input type="text" 
+                               id="cardNumber"
+                               maxlength="19"
+                               placeholder="1234 5678 9012 3456"
+                               class="w-full bg-gray-900 rounded-lg p-3 border border-gray-700 focus:border-cyan-500 outline-none text-white"
+                               required>
+                    </div>
+
+                    <!-- Expiry and CVV -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block mb-2">Expiry Date</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <select id="expiryMonth" class="bg-gray-900 rounded-lg p-3 border border-gray-700 focus:border-cyan-500 outline-none text-white">
+                                    <option value="" class="bg-gray-900">MM</option>
+                                    <option value="01" class="bg-gray-900">01</option>
+                                    <option value="02" class="bg-gray-900">02</option>
+                                    <!-- Add months 03-12 here -->
+                                </select>
+                                <select id="expiryYear" class="bg-gray-900 rounded-lg p-3 border border-gray-700 focus:border-cyan-500 outline-none text-white">
+                                    <option value="" class="bg-gray-900">YYYY</option>
+                                    <option value="2024" class="bg-gray-900">2024</option>
+                                    <option value="2025" class="bg-gray-900">2025</option>
+                                    <!-- Add more years here -->
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block mb-2">CVV</label>
+                            <input type="text" 
+                                   id="cvv"
+                                   maxlength="4"
+                                   placeholder="123"
+                                   class="w-full bg-gray-900 rounded-lg p-3 border border-gray-700 focus:border-cyan-500 outline-none text-white"
+                                   oninput="formatCVV(this)">
+                        </div>
+                    </div>
+
+                    <button type="submit" 
+                            id="payButton"
+                            class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 py-3 rounded-full">
+                        Complete Payment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function formatCardNumber(input) {
+            // Remove non-digits
+            let value = input.value.replace(/\D/g, '');
+            // Add space every 4 digits
+            value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            input.value = value;
+            
+            // Show card icon based on first digits
+            const firstDigit = value.charAt(0);
+            const cardIcon = document.getElementById('cardIcon');
+            if (firstDigit === '4') {
+                cardIcon.src = 'visa.png';
+                cardIcon.classList.remove('hidden');
+            } else if (firstDigit === '5') {
+                cardIcon.src = 'mastercard.png';
+                cardIcon.classList.remove('hidden');
+            } // Add more card types as needed
+        }
+
+        function formatCVV(input) {
+            input.value = input.value.replace(/\D/g, '');
+        }
+
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Add payment processing logic here
+            alert('Payment processing...');
+        });
+    </script>
+</body>
+</html>

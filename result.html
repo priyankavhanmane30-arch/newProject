@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     
+    <div class="container">
+        <div class="card">
+            <h1>Detection Result</h1>
+            <p>Analysis Complete.</p>
+            
+            <div id="resultOutput" class="result-message">
+                </div>
+
+            <a href="index.html" class="back-link"></a>
+        </div>
+    </div>
+
+    <script>
+        // --- JavaScript for result.html ---
+        
+        // Function to get a URL parameter by name
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            const regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            const results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        };
+        
+        // Get the result passed from index.html
+        const result = getUrlParameter('result'); 
+        const resultElement = document.getElementById('resultOutput');
+        
+        if (result === 'REAL' || result === 'FAKE') {
+            // Display the result and apply the corresponding CSS class
+            resultElement.textContent = {result};
+            resultElement.classList.add(result); // Adds class 'REAL' or 'FAKE'
+        } else {
+            resultElement.textContent = "Error: Result could not be determined.";
+            resultElement.classList.add('REAL'); // Default to a neutral display
+        }
+    </script>
+</body>
+</html>

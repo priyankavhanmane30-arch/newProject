@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Basic Plan Checkout - DeepFake AI</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white">
+    <div class="container mx-auto px-6 py-12">
+        <div class="max-w-xl mx-auto">
+            <div class="bg-gray-800/50 p-8 rounded-2xl backdrop-blur-sm">
+                <h1 class="text-3xl font-bold mb-8">Basic Plan</h1>
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center pb-6 border-b border-gray-700">
+                        <div>
+                            <h2 class="font-bold">Monthly Subscription</h2>
+                            <p class="text-gray-400">100 Verifications per month</p>
+                        </div>
+                        <div class="text-2xl font-bold">₹1,999</div>
+                    </div>
+
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block mb-2">Card Number</label>
+                            <input type="text" placeholder="1234 5678 9012 3456" class="w-full bg-gray-900/50 rounded-lg p-3 border border-gray-700">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block mb-2">Expiry Date</label>
+                                <input type="text" placeholder="MM/YY" class="w-full bg-gray-900/50 rounded-lg p-3 border border-gray-700">
+                            </div>
+                            <div>
+                                <label class="block mb-2">CVV</label>
+                                <input type="text" placeholder="123" class="w-full bg-gray-900/50 rounded-lg p-3 border border-gray-700">
+                            </div>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 py-3 rounded-full">
+                            Pay ₹1,999
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

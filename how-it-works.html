@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>How It Works - DeepFake AI</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white">
+    <!-- NAV: interactive Info dropdown -->
+    <nav class="bg-gray-900/60 backdrop-blur-sm py-4 sticky top-0 z-40">
+      <div class="container mx-auto px-6 flex items-center justify-between">
+        <a href="index.html" class="flex items-center space-x-3">
+          <svg class="h-8 w-8 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 9a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            <path d="M21 12c0 2.22-3.4 4-7.5 4S6 14.22 6 12s3.4-4 7.5-4S21 9.78 21 12z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          <span class="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500">DeepFake AI</span>
+        </a>
+
+        <div class="flex items-center space-x-6 relative">
+          <!-- Info link (click to toggle dropdown) -->
+          <a href="how-it-works.html" id="infoToggle" class="text-gray-200 hover:text-cyan-400 flex items-center">
+            Info
+            <svg class="w-4 h-4 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+          </a>
+
+          <a href="features.html" class="text-gray-200 hover:text-cyan-400">Features</a>
+          <a href="demo.html" class="text-gray-200 hover:text-cyan-400">Demo</a>
+          <a href="about.html" class="text-gray-200 hover:text-cyan-400">About</a>
+          <a href="login.html" class="text-gray-200 hover:text-cyan-400">Login</a>
+          <a href="signup.html" class="bg-gradient-to-r from-cyan-500 to-blue-500 px-3 py-1 rounded-full text-sm">Sign Up</a>
+
+          <!-- Dropdown -->
+          <div id="infoDropdown" class="hidden absolute top-full right-0 mt-3 w-56 bg-black rounded-lg shadow-xl border border-gray-800">
+            <div class="p-2">
+              <a href="how-it-works.html" class="block px-3 py-2 text-white rounded hover:bg-gray-800">How It Works</a>
+              <a href="technology.html" class="block px-3 py-2 text-white rounded hover:bg-gray-800">Our Technology</a>
+              <a href="api-docs.html" class="block px-3 py-2 text-white rounded hover:bg-gray-800">API Documentation</a>
+              <a href="tutorials.html" class="block px-3 py-2 text-white rounded hover:bg-gray-800">Tutorials</a>
+              <a href="faq.html" class="block px-3 py-2 text-white rounded hover:bg-gray-800">FAQ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-20">
+        <h1 class="text-4xl font-bold mb-4">How DeepFake Detection Works</h1>
+
+        <!-- Info dropdown / quick links (black options) -->
+        <nav class="mb-8">
+            <ul class="flex flex-wrap gap-3 bg-black rounded-lg p-2">
+                <li><a href="how-it-works.html" class="px-4 py-2 rounded text-white bg-gray-800">How It Works</a></li>
+                <li><a href="technology.html" class="px-4 py-2 rounded text-white hover:bg-gray-800">Our Technology</a></li>
+                <li><a href="api-docs.html" class="px-4 py-2 rounded text-white hover:bg-gray-800">API Documentation</a></li>
+                <li><a href="tutorials.html" class="px-4 py-2 rounded text-white hover:bg-gray-800">Tutorials</a></li>
+                <li><a href="faq.html" class="px-4 py-2 rounded text-white hover:bg-gray-800">FAQ</a></li>
+            </ul>
+        </nav>
+
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="space-y-8">
+                <div class="bg-gray-800/50 p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold mb-4">Step 1: Upload Media</h2>
+                    <p class="text-gray-300">Upload your image or video file for analysis.</p>
+                </div>
+                
+                <div class="bg-gray-800/50 p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold mb-4">Step 2: AI Analysis</h2>
+                    <p class="text-gray-300">Our AI models analyze the content using advanced algorithms.</p>
+                </div>
+                
+                <div class="bg-gray-800/50 p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold mb-4">Step 3: Get Results</h2>
+                    <p class="text-gray-300">Receive detailed analysis report with confidence scores.</p>
+                </div>
+            </div>
+            
+            <div class="bg-gray-800/50 p-6 rounded-xl">
+                <h3 class="text-2xl font-bold mb-6">Detection Features</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-center">
+                        <svg class="h-6 w-6 text-cyan-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Facial Analysis</span>
+                    </li>
+                    <li class="flex items-center">
+                        <svg class="h-6 w-6 text-cyan-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Pattern Recognition</span>
+                    </li>
+                    <li class="flex items-center">
+                        <svg class="h-6 w-6 text-cyan-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Metadata Verification</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script to toggle dropdown and close when clicking outside -->
+    <script>
+      (function(){
+        const infoToggle = document.getElementById('infoToggle');
+        const infoDropdown = document.getElementById('infoDropdown');
+
+        if (!infoToggle || !infoDropdown) return;
+
+        // toggle on click
+        infoToggle.addEventListener('click', function(e){
+          e.preventDefault();
+          infoDropdown.classList.toggle('hidden');
+        });
+
+        // show on hover (desktop)
+        infoToggle.parentElement.addEventListener('mouseenter', () => {
+          infoDropdown.classList.remove('hidden');
+        });
+        infoToggle.parentElement.addEventListener('mouseleave', () => {
+          infoDropdown.classList.add('hidden');
+        });
+
+        // hide when clicking outside
+        document.addEventListener('click', (e) => {
+          if (!infoDropdown.contains(e.target) && !infoToggle.contains(e.target)) {
+            infoDropdown.classList.add('hidden');
+          }
+        });
+      })();
+    </script>
+</body>
+</html>

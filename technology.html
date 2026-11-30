@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Our Technology — DeepFake AI</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white min-h-screen">
+  <!-- ...existing header style/navigation pattern... -->
+  <header class="py-6">
+    <div class="container mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3">
+        <svg class="h-8 w-8 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 9a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+        <span class="font-bold text-xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500">DeepFake AI</span>
+      </a>
+      <nav class="space-x-4">
+        <a href="index.html" class="text-gray-300 hover:text-white">Home</a>
+        <a href="api-docs.html" class="text-gray-300 hover:text-white">API</a>
+        <a href="tutorials.html" class="text-gray-300 hover:text-white">Tutorials</a>
+        <a href="faq.html" class="text-gray-300 hover:text-white">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-6 py-12">
+    <h1 class="text-4xl font-bold mb-6">Our Technology</h1>
+
+    <section class="bg-gray-900/50 p-6 rounded-lg mb-6">
+      <h2 class="text-2xl font-semibold mb-3">Overview</h2>
+      <p class="text-gray-300">We use a multi-stage AI pipeline combining computer vision, temporal analysis, and audio analysis to detect manipulated media. Models include convolutional networks, transformer-based sequence models and audio classifiers trained on mixed datasets of authentic and synthetic media.</p>
+    </section>
+
+    <section class="grid md:grid-cols-2 gap-6 mb-6">
+      <div class="bg-gray-900/50 p-6 rounded-lg">
+        <h3 class="text-xl font-semibold mb-2">Model Architecture</h3>
+        <ul class="text-gray-300 list-disc list-inside space-y-2">
+          <li>Face and landmark detection (preprocessing)</li>
+          <li>Spatial forensics with CNNs (image-level)</li>
+          <li>Temporal analysis with Transformers / LSTMs (video)</li>
+          <li>Audio consistency and spectral analysis (for audio deepfakes)</li>
+          <li>Ensemble scoring for final authenticity confidence</li>
+        </ul>
+      </div>
+      <div class="bg-gray-900/50 p-6 rounded-lg">
+        <h3 class="text-xl font-semibold mb-2">Data & Training</h3>
+        <p class="text-gray-300">Models are trained on diverse public and proprietary datasets with augmentation to cover different manipulation techniques. We apply strict data governance and do not store user-submitted media beyond temporary analysis windows (configurable).</p>
+      </div>
+    </section>
+
+    <section class="bg-gray-900/50 p-6 rounded-lg mb-6">
+      <h3 class="text-xl font-semibold mb-2">Privacy & Security</h3>
+      <p class="text-gray-300">Files are processed over secure TLS connections, optionally on-premise deployments are available for enterprise customers. Temporary storage is encrypted and deleted automatically after analysis per policy.</p>
+    </section>
+
+    <section class="bg-gray-900/50 p-6 rounded-lg">
+      <h3 class="text-xl font-semibold mb-2">Deployment Options</h3>
+      <ul class="text-gray-300 list-disc list-inside space-y-2">
+        <li>Cloud (SaaS) — fastest onboarding</li>
+        <li>Private cloud — VPC and dedicated instances</li>
+        <li>On-premise appliances for high-security needs</li>
+        <li>API + SDKs for integration into existing pipelines</li>
+      </ul>
+    </section>
+
+    <div class="mt-8 flex space-x-4">
+      <a href="api-docs.html" class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg">View API Docs</a>
+      <a href="tutorials.html" class="px-6 py-3 bg-gray-800/50 rounded-lg">Go to Tutorials</a>
+    </div>
+  </main>
+</body>
+</html>
