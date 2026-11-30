@@ -1,0 +1,39 @@
+ /* --- CSS for the Result Page (result.html) --- */
+
+/* Basic styling for the message container */
+.result-message {
+    font-weight: bold;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 2em; /* Make the result stand out */
+    text-transform: uppercase;
+    border: 2px solid; /* Add a border for better visual separation */
+}
+
+/* Styling specifically for a REAL image result */
+.REAL {
+    background-color: #e6ffe6; /* Very light green background */
+    color: #008000; /* Dark green text */
+    border-color: #008000;
+}
+
+/* Styling specifically for a FAKE image result */
+.FAKE {
+    background-color: #ffe6e6; /* Very light red/pink background */
+    color: #cc0000; /* Dark red text */
+    border-color: #cc0000;
+}
+
+.back-link {
+    display: block;
+    margin-top: 30px;
+    text-decoration: none;
+    color: #00008b; /* Use the dark blue from your main button */
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}

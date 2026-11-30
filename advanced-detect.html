@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Multi-Modal Detection - DeepFake AI</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white">
+    <!-- Same navigation as index.html -->
+    <nav class="fixed w-full bg-opacity-95 bg-black backdrop-blur-sm z-50 shadow-lg">
+      <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center">
+          <!-- logo: prefer external file if available, fallback to inline SVG -->
+          <img src="/logo.svg" alt="DeepFake AI" class="h-8 w-8 mr-3" onerror="this.style.display='none'">
+          <svg id="logoFallback" class="h-8 w-8 mr-3 text-cyan-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 9a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            <path d="M21 12c0 2.22-3.4 4-7.5 4S6 14.22 6 12s3.4-4 7.5-4S21 9.78 21 12z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          <a href="index.html" class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">DeepFake AI</a>
+        </div>
+
+        <!-- Desktop nav -->
+        <div class="hidden md:flex items-center space-x-6" id="desktopNav">
+          <div class="relative group">
+            <!-- Info is now a real link to how-it-works.html, dropdown still shown on hover -->
+            <a href="how-it-works.html" class="flex items-center text-gray-200 hover:text-cyan-400 focus:outline-none" aria-haspopup="true" aria-expanded="false">
+              Info
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <div class="absolute left-0 mt-3 w-64 bg-gray-900 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+              <div class="p-3 space-y-1">
+                <a href="how-it-works.html" class="block text-white hover:bg-gray-800 rounded p-2">How It Works</a>
+                <a href="technology.html" class="block text-white hover:bg-gray-800 rounded p-2">Our Technology</a>
+                <a href="api-docs.html" class="block text-white hover:bg-gray-800 rounded p-2">API Documentation</a>
+                <a href="tutorials.html" class="block text-white hover:bg-gray-800 rounded p-2">Tutorials</a>
+                <a href="faq.html" class="block text-white hover:bg-gray-800 rounded p-2">FAQ</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top-level items now link to dedicated pages -->
+          <a href="features.html" class="text-gray-200 hover:text-cyan-400">Features</a>
+          <a href="advanced-detect.html" class="text-gray-200 hover:text-cyan-400">Advanced Detection</a>
+          <a href="demo.html" class="text-gray-200 hover:text-cyan-400">Demo</a>
+          <a href="about.html" class="text-gray-200 hover:text-cyan-400">About</a>
+          <a href="login.html" class="text-gray-200 hover:text-cyan-400">Login</a>
+          <a href="signup.html" class="bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 rounded-full text-sm hover:shadow-glow">Sign Up</a>
+        </div>
+
+        <!-- Mobile toggle -->
+        <div class="md:hidden flex items-center">
+          <button id="navToggle" aria-label="Open menu" class="p-2 rounded-md bg-gray-800/50 hover:bg-gray-800 focus:outline-none">
+            <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu (hidden by default) -->
+      <div id="mobileMenu" class="hidden md:hidden bg-gray-900/90 border-t border-gray-800">
+        <div class="px-6 py-4 space-y-2">
+          <details class="bg-gray-900 rounded">
+            <summary class="px-3 py-2 cursor-pointer"><a href="how-it-works.html">Info</a></summary>
+            <div class="pl-4 pr-3 pb-2">
+              <a href="how-it-works.html" class="block py-1">How It Works</a>
+              <a href="technology.html" class="block py-1">Our Technology</a>
+              <a href="api-docs.html" class="block py-1">API Documentation</a>
+              <a href="tutorials.html" class="block py-1">Tutorials</a>
+              <a href="faq.html" class="block py-1">FAQ</a>
+            </div>
+          </details>
+          <a href="features.html" class="block py-2">Features</a>
+          <a href="advanced-detect.html" class="block py-2">Advanced Detection</a>
+          <a href="demo.html" class="block py-2">Demo</a>
+          <a href="about.html" class="block py-2">About</a>
+          <a href="login.html" class="block py-2">Login</a>
+          <a href="signup.html" class="block py-2 bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 rounded-full text-sm">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="pt-20">
+        <div class="container mx-auto px-6 py-12">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-gray-800/50 p-8 rounded-2xl backdrop-blur-sm">
+                    <h1 class="text-3xl font-bold text-center mb-8">Advanced Multi-Modal DeepFake Detection</h1>
+                    <p class="text-center text-gray-300 mb-8">Leverage cutting-edge AI technologies for comprehensive biometric and media verification</p>
+
+                    <!-- Detection Type Selection -->
+                    <div class="space-y-6 mb-8">
+                        <div class="p-6 border border-purple-500 rounded-lg">
+                            <h2 class="text-xl font-bold mb-4">Select Detection Modality</h2>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <button onclick="selectDetectionType('voice')" class="p-4 bg-gray-900/50 rounded-lg hover:bg-purple-500/20 transition-all text-left">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-medium">Voice Analysis</h3>
+                                            <p class="text-sm text-gray-400">Detect synthetic voice & audio deepfakes</p>
+                                        </div>
+                                    </div>
+                                </button>
+                                <button onclick="selectDetectionType('hand')" class="p-4 bg-gray-900/50 rounded-lg hover:bg-purple-500/20 transition-all text-left">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/>
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-medium">Hand Gesture Analysis</h3>
+                                            <p class="text-sm text-gray-400">Verify hand movements & signatures</p>
+                                        </div>
+                                    </div>
+                                </button>
+                                <button onclick="selectDetectionType('fingerprint')" class="p-4 bg-gray-900/50 rounded-lg hover:bg-purple-500/20 transition-all text-left">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008.463 11M12 11c0-3.517-1.009-6.799-2.753-9.571m-3.44 2.04l.054.09A13.916 13.916 0 008.463 11M12 11c0 3.517 1.009 6.799 2.753 9.571m3.44-2.04l-.054-.09A13.916 13.916 0 0015.537 11M12 11c0-3.517 1.009-6.799 2.753-9.571m3.44 2.04l-.054.09A13.916 13.916 0 0015.537 11"/>
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-medium">Fingerprint Analysis</h3>
+                                            <p class="text-sm text-gray-400">Biometric fingerprint verification</p>
+                                        </div>
+                                    </div>
+                                </button>
+                                <button onclick="selectDetectionType('multimodal')" class="p-4 bg-gray-900/50 rounded-lg hover:bg-purple-500/20 transition-all text-left">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-medium">Multi-Modal Analysis</h3>
+                                            <p class="text-sm text-gray-400">Combined biometric verification</p>
+                                        </div>
+                                    </div>
+                                </button>
+                                <button onclick="selectDetectionType('behavioral')" class="p-4 bg-gray-900/50 rounded-lg hover:bg-purple-500/20 transition-all text-left">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-medium">Behavioral Analysis</h3>
+                                            <p class="text-sm text-gray-400">Keystroke & behavioral patterns</p>
+                                        </div>
+                                    </div>
+                                </button>
+                                <button onclick="selectDetectionType('document')" class="p-4 bg-gray-900/50 rounded-lg hover:bg-purple-500/20 transition-all text-left">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-medium">Document Analysis</h3>
+                                            <p class="text-sm text-gray-400">Digital document verification</p>
+                                        </div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- File Upload Section -->
+                        <div class="space-y-4">
+                            <h2 class="text-xl font-bold">Upload or Enter Data</h2>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">File Upload</label>
+                                    <input type="file"
+                                           id="fileInput"
+                                           multiple
+                                           accept="image/*,video/*,audio/*,.pdf,.doc,.docx"
+                                           class="w-full bg-gray-900/50 rounded-lg p-3 border border-purple-500/50 focus:border-purple-500 outline-none text-white file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-500 file:text-white hover:file:bg-purple-600">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">URL Input</label>
+                                    <input type="url"
+                                           id="dataUrl"
+                                           placeholder="https://example.com/file"
+                                           class="w-full bg-gray-900/50 rounded-lg p-3 border border-purple-500/50 focus:border-purple-500 outline-none text-white">
+                                </div>
+                            </div>
+                            <button onclick="analyzeData()"
+                                    class="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-lg hover:shadow-lg transition-all">
+                                Analyze with Advanced AI
+                            </button>
+                            <p class="text-sm text-gray-400">Upload files or provide URLs for comprehensive multi-modal analysis using latest AI technologies</p>
+                        </div>
+
+                        <!-- Results Section -->
+                        <div id="results" class="hidden space-y-6">
+                            <!-- Results will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/advanced-detect.js"></script>
+</body>
+</html>

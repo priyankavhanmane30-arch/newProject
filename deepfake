@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Deepfake Detection Project</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #f4f6fc;
+      text-align: center;
+      padding: 50px;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 400px;
+      margin: auto;
+    }
+    h1 {
+      color: #3a3a3a;
+    }
+    input[type=file] {
+      margin: 20px 0;
+    }
+    button {
+      background: #3a6cf4;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Deepfake Detection</h1>
+    <p>Upload a face image to check if it's Real or Fake.</p>
+
+    <input type="file" id="fileInput" accept="image/*"><br>
+    <button onclick="checkImage()">Check Image</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkImage() {
+      let file = document.getElementById("fileInput").files[0];
+      let result = document.getElementById("result");
+
+      if (!file) {
+        result.innerHTML = "⚠ Please select an image first!";
+        result.style.color = "red";
+        return;
+      }
+
+      // Simple random fake/real for demo
+      let random = Math.random(); // gives a value between 0 and 1
+      if (random > 0.5) {
+        result.innerHTML = "✅ This image looks REAL!";
+        result.style.color = "green";
+      } else {
+        result.innerHTML = "❌ This image looks FAKE!";
+        result.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>

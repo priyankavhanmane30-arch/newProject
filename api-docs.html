@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>API Documentation — DeepFake AI</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white">
+  <header class="py-6">
+    <div class="container mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="font-bold">DeepFake AI</a>
+      <nav class="space-x-4">
+        <a href="index.html" class="text-gray-300">Home</a>
+        <a href="technology.html" class="text-gray-300">Tech</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-6 py-12">
+    <h1 class="text-4xl font-bold mb-6">API Documentation</h1>
+
+    <section class="bg-gray-900/50 p-6 rounded-lg mb-6">
+      <h2 class="text-2xl font-semibold mb-3">Authentication</h2>
+      <p class="text-gray-300">All requests require an API key in the Authorization header:</p>
+      <pre class="bg-gray-800 p-3 rounded text-sm text-gray-200">Authorization: Bearer YOUR_API_KEY</pre>
+    </section>
+
+    <section class="bg-gray-900/50 p-6 rounded-lg mb-6">
+      <h2 class="text-2xl font-semibold mb-3">Analyze Endpoint (POST)</h2>
+      <p class="text-gray-300">Submit a media URL or multipart file for analysis.</p>
+
+      <h3 class="text-xl font-medium mt-3">Request (JSON with URL)</h3>
+      <pre class="bg-gray-800 p-3 rounded text-sm text-gray-200">
+POST /api/analyze
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "url": "https://example.com/media.mp4",
+  "type": "video",
+  "options": { "deep": true }
+}
+      </pre>
+
+      <h3 class="text-xl font-medium mt-3">Response</h3>
+      <pre class="bg-gray-800 p-3 rounded text-sm text-gray-200">
+200 OK
+{
+  "id": "analysis_abc123",
+  "score": 92.5,
+  "labels": { "manipulated": false },
+  "details": { "face_analysis": {...}, "audio_analysis": {...} }
+}
+      </pre>
+    </section>
+
+    <section class="bg-gray-900/50 p-6 rounded-lg mb-6">
+      <h2 class="text-2xl font-semibold mb-3">Upload (multipart)</h2>
+      <p class="text-gray-300">Use multipart/form-data to upload a file directly.</p>
+      <pre class="bg-gray-800 p-3 rounded text-sm text-gray-200">
+POST /api/analyze
+Content-Type: multipart/form-data
+Authorization: Bearer YOUR_API_KEY
+Form fields:
+- file: binary
+- type: "image" | "video"
+- options: JSON string
+      </pre>
+    </section>
+
+    <section class="bg-gray-900/50 p-6 rounded-lg">
+      <h3 class="text-xl font-semibold mb-2">Rate Limits & Errors</h3>
+      <ul class="text-gray-300 list-disc list-inside">
+        <li>Default rate limit: 60 requests/min (adjustable per plan)</li>
+        <li>Standard HTTP errors (400, 401, 403, 429, 500)</li>
+      </ul>
+    </section>
+
+    <div class="mt-6">
+      <a href="tutorials.html" class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg">See Tutorials</a>
+    </div>
+  </main>
+</body>
+</html>
